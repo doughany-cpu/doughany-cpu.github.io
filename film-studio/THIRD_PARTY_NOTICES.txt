@@ -1,0 +1,6 @@
+mp4-muxer 5.2.2, MIT, Copyright (c) 2023 Vanilagy. Full license embedded in HTML.
+Mediabunny 1.66.2 and @mediabunny/aac-encoder 1.66.2, Mozilla Public License 2.0, Copyright (c) Vanilagy and contributors. Unmodified upstream packages bundled with a small integration wrapper.
+Source: https://github.com/Vanilagy/mediabunny
+Exact package versions and source distributions: https://www.npmjs.com/package/mediabunny/v/1.66.2 and https://www.npmjs.com/package/@mediabunny/aac-encoder/v/1.66.2
+AAC extension includes a WebAssembly build of FFmpeg (LGPL 2.1 or later). See included license and upstream build instructions: https://github.com/Vanilagy/mediabunny/tree/main/packages/aac-encoder and https://ffmpeg.org/download.html
+The bundled encoder can be replaced by rebuilding the wrapper against a compatible version of the packages. Source wrapper included in source/aac_entry.js; bundle with esbuild --bundle --minify --format=iife --platform=browser and replace the AAC script block in the HTML. No restriction on modifying or debugging the bundled library.

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Living Cultural Knowledge — Digital Advertisement Archive</title>
+<style>
+:root {
+  --site-primary: #173b5c;
+  --site-on-primary: #ffffff;
+  --site-secondary: #d9b875;
+  --site-on-secondary: #1d2c3a;
+  --site-background: #f5f1e8;
+  --site-on-background: #172d42;
+  --site-font-body: Georgia, 'Times New Roman', serif;
+  --site-font-heading: Georgia, 'Times New Roman', serif;
+  --site-heading-scale: 1;
+  --site-spacing-scale: 1;
+  --site-radius-scale: 1;
+  --site-decoration-opacity: 1;
+  --surface: #fffdf8;
+  --surface-2: #eae5da;
+  --muted: #617080;
+  --line: #d9d3c7;
+  --blue: #2768a6;
+  --green: #568442;
+  --gold: #d99a1d;
+  --purple: #8251a5;
+  --coral: #df6a54;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: light-dark(var(--site-on-background), #e9e5db); background: light-dark(var(--site-background), #111b26); font-family: var(--site-font-body); }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+.app-root { min-height: 100vh; width: 100%; border-radius: 0; background-color: light-dark(var(--site-background), #111b26); color: light-dark(var(--site-on-background), #e9e5db); }
+.hero { display: grid; grid-template-columns: minmax(280px, .9fr) minmax(300px, 1.1fr); gap: calc(28px * var(--site-spacing-scale)); padding: calc(36px * var(--site-spacing-scale)) clamp(20px, 4vw, 64px) 30px; background: var(--site-primary); color: var(--site-on-primary); position: relative; overflow: hidden; }
+.hero:after { content:""; position:absolute; width:390px;height:390px;border:1px solid rgba(255,255,255,.15);border-radius:50%;right:-100px;top:-180px;box-shadow:0 0 0 34px rgba(255,255,255,.025),0 0 0 75px rgba(255,255,255,.025);opacity:var(--site-decoration-opacity);pointer-events:none; }
+.eyebrow { font: 700 10px/1.5 Arial,sans-serif; text-transform: uppercase; letter-spacing: .23em; }
+.hero h1 { font-size: clamp(35px, 4.5vw, 63px); line-height: .99; letter-spacing: -.04em; font-weight: 500; margin: 18px 0 17px; max-width: 620px; }
+.hero p { font-size: 16px; line-height: 1.55; max-width: 540px; color: #e5e8e8; margin: 0 0 22px; }
+.hero-meta { display:flex; gap:10px; flex-wrap:wrap; font: 10px Arial,sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#d9b875; }
+.hero-visual { min-height: 240px; display:grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items:center; position:relative; z-index:1; }
+.ad-cover { aspect-ratio: .76; max-height: 260px; padding: 14px 12px; display:flex; flex-direction:column; justify-content:space-between; box-shadow: 0 12px 28px rgba(0,0,0,.23); color:#1b2c3c; background:#f2e5c9; transform:rotate(-5deg); border:1px solid rgba(255,255,255,.45); }
+.ad-cover:nth-child(2){transform:rotate(3deg) translateY(-12px);background:#e6d4a9}
+.ad-cover:nth-child(3){transform:rotate(7deg);background:#d8e0d8}
+.cover-masthead {font: bold clamp(17px,2vw,30px)/.9 Georgia,serif;letter-spacing:-.06em;border-bottom:3px solid currentColor;padding-bottom:8px}
+.cover-kicker {font: bold 8px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.cover-art {height:46%;display:flex;align-items:center;justify-content:center;font-size:clamp(36px,5vw,70px);filter:grayscale(.2)}
+.cover-title {font-size:clamp(14px,1.5vw,21px);line-height:1.02;text-align:center;font-style:italic}
+.cover-foot {font:8px Arial,sans-serif;text-align:center;letter-spacing:.12em}
+main { padding: 28px clamp(16px, 3vw, 48px) 36px; max-width: 1600px; margin:auto; }
+.stats { display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px; }
+.stat {background:var(--surface);border:1px solid var(--line);padding:16px 18px;border-radius:calc(8px * var(--site-radius-scale));}
+.stat strong {display:block;font-size:29px;font-weight:500;letter-spacing:-.04em;color:var(--site-primary)}
+.stat span {font:10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.section-head {display:flex;align-items:end;justify-content:space-between;gap:16px;margin:24px 0 14px;}
+.section-head h2 {font-size:calc(27px * var(--site-heading-scale));font-weight:500;letter-spacing:-.025em;margin:0 0 5px;}
+.section-head p {margin:0;color:var(--muted);font-size:13px;line-height:1.4}
+.tools {display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+input[type=search], select {background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;color:inherit;min-height:39px;}
+input[type=search]{width:min(290px,70vw)}
+.filter-row {display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 18px;}
+.chip {border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;font:11px Arial,sans-serif;color:inherit;}
+.chip[aria-pressed=true] {background:var(--site-primary);border-color:var(--site-primary);color:white;}
+.content-grid {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:18px;align-items:stretch;}
+.panel {background:var(--surface);border:1px solid var(--line);border-radius:calc(10px * var(--site-radius-scale));overflow:hidden;min-width:0;}
+.panel-head {padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.panel-head h3 {font-size:18px;font-weight:500;margin:0;}
+.panel-head small {font:10px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.network-wrap {padding:6px 10px 12px;}
+#network {width:100%;height:360px;display:block;touch-action:manipulation;}
+.net-edge {stroke:currentColor;stroke-opacity:.19;stroke-width:1.2}
+.net-node {cursor:pointer;stroke:var(--surface);stroke-width:2;transition:r .15s ease;}
+.net-node:focus {outline:none;stroke:#111;stroke-width:4}
+.net-label {font:12px Arial,sans-serif;fill:currentColor;pointer-events:none}
+.network-note {padding:0 18px 14px;color:var(--muted);font-size:12px;line-height:1.4}
+.legend {display:flex;flex-wrap:wrap;gap:10px;padding:0 18px 16px;font:11px Arial,sans-serif;color:var(--muted)}
+.legend span {display:inline-flex;align-items:center;gap:5px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.timeline {padding:20px 20px 22px;}
+.timeline-years {display:flex;justify-content:space-between;position:relative;margin:0 4px 18px;color:var(--muted);font:11px Arial,sans-serif;}
+.timeline-years:before {content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--line);z-index:0;}
+.timeline-years span {position:relative;padding-top:22px;cursor:pointer;}
+.timeline-years span:before {content:"";position:absolute;top:2px;left:50%;width:10px;height:10px;transform:translateX(-50%);border-radius:50%;background:var(--site-secondary);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--site-secondary);}
+.timeline-years span.active {color:var(--site-primary);font-weight:bold}
+.timeline-years span.active:before {background:var(--site-primary);box-shadow:0 0 0 2px var(--site-primary);}
+.timeline-result {background:var(--surface-2);border-radius:7px;padding:14px;display:flex;gap:14px;align-items:flex-start;min-height:108px;}
+.timeline-icon {width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--site-primary);color:white;font-size:23px;flex-shrink:0}
+.timeline-result h4 {margin:0 0 4px;font-size:16px;font-weight:500}.timeline-result p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.record-list {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;}
+.record-card {border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden;display:flex;flex-direction:column;min-width:0;}
+.record-art {height:118px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;color:#172d42;background:#e9ddc1;position:relative;overflow:hidden;}
+.record-art:after {content:"";position:absolute;width:105px;height:105px;border:1px solid rgba(23,45,66,.22);border-radius:50%;right:-20px;bottom:-45px;box-shadow:0 0 0 12px rgba(23,45,66,.04),0 0 0 25px rgba(23,45,66,.04);}
+.record-art .mini-brand{font:bold 21px Georgia,serif;letter-spacing:-.05em;z-index:1}.record-art .mini-object{font-size:35px;align-self:center;z-index:1}.record-art .mini-year{font:9px Arial,sans-serif;letter-spacing:.17em;z-index:1}
+.record-body {padding:13px;display:flex;flex-direction:column;flex:1;}
+.record-type {font:9px Arial,sans-serif;text-transform:uppercase;letter-spacing:.13em;color:var(--blue);margin-bottom:6px}
+.record-body h3 {font-size:16px;line-height:1.12;font-weight:500;margin:0 0 6px;}
+.record-body p {font-size:12px;line-height:1.45;color:var(--muted);margin:0 0 12px;}
+.record-meta {display:flex;justify-content:space-between;gap:8px;margin-top:auto;padding-top:9px;border-top:1px solid var(--line);font:10px Arial,sans-serif;color:var(--muted)}
+.card-actions {display:flex;gap:7px;margin-top:11px;}
+.btn {border:1px solid var(--site-primary);background:var(--site-primary);color:white;border-radius:5px;padding:8px 10px;font:11px Arial,sans-serif;}
+.btn.secondary {background:transparent;color:var(--site-primary)}
+.empty {grid-column:1/-1;text-align:center;padding:36px 16px;color:var(--muted);border:1px dashed var(--line);border-radius:8px;}
+.workflow {margin-top:28px;display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);background:var(--surface);border-radius:9px;overflow:hidden;}
+.step {padding:17px 14px;border-right:1px solid var(--line)}.step:last-child{border:0}.step b{font:10px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}.step h4{font-size:16px;font-weight:500;margin:8px 0 5px}.step p{font-size:12px;line-height:1.45;color:var(--muted);margin:0}
+footer {background:var(--site-primary);color:white;padding:20px clamp(18px,4vw,60px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;}
+.modal-backdrop {position:fixed;inset:0;background:rgba(8,20,32,.62);display:none;align-items:center;justify-content:center;padding:18px;z-index:10;}
+.modal-backdrop.open {display:flex}.modal {max-width:680px;width:100%;max-height:90vh;overflow:auto;background:var(--surface);color:var(--site-on-background);border-radius:10px;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+.modal-top {padding:20px 22px;background:var(--site-primary);color:white;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.modal-top h2{font-size:27px;font-weight:500;line-height:1.05;margin:5px 0}.close {border:1px solid rgba(255,255,255,.5);background:transparent;color:white;border-radius:50%;width:34px;height:34px;font-size:20px;flex-shrink:0}.modal-content{padding:22px}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.detail{border-bottom:1px solid var(--line);padding-bottom:10px}.detail label{display:block;font:9px Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:5px}.detail div{font-size:14px;line-height:1.4}.notice{margin-top:16px;padding:12px;background:#fff0d1;border-left:3px solid #c58c22;font:12px/1.5 Arial,sans-serif;color:#5d481e}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.hero-visual{max-width:560px;width:100%;margin:8px auto 0}.content-grid{grid-template-columns:1fr}.record-list{grid-template-columns:repeat(2,minmax(0,1fr))}.workflow{grid-template-columns:repeat(2,1fr)}.step{border-bottom:1px solid var(--line)}.step:nth-child(2n){border-right:0}.stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.hero{padding-top:26px}.hero-visual{gap:8px}.ad-cover{padding:10px 8px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:24px}.section-head{align-items:flex-start;flex-direction:column}.tools{width:100%}input[type=search]{width:100%}.record-list{grid-template-columns:1fr 1fr;gap:8px}.record-art{height:95px;padding:10px}.record-art .mini-brand{font-size:16px}.record-body{padding:10px}.record-body h3{font-size:14px}.record-body p{font-size:11px}.workflow{grid-template-columns:1fr}.step{border-right:0!important}.detail-grid{grid-template-columns:1fr 1fr}#network{height:300px}}
+</style>
+</head>
+<body>
+<div class="app-root" data-sites-preview-theme>
+<header class="hero">
+  <div>
+    <div class="eyebrow">A digital humanities prototype · Collection 001</div>
+    <h1>From Magazine Pages to Living Cultural Knowledge</h1>
+    <p>A small, searchable demonstration of how advertisements can become historical evidence: preserving the source, organizing metadata, and discovering connections among products, publications, technologies, and everyday life.</p>
+    <div class="hero-meta"><span>Preserve</span> / <span>Explore</span> / <span>Connect</span> / <span>Interpret</span></div>
+  </div>
+  <div class="hero-visual" aria-label="Illustrative vintage magazine cover designs">
+    <div class="ad-cover"><div class="cover-masthead">LIFE</div><div class="cover-kicker">A changing world</div><div class="cover-art">◉</div><div class="cover-title">The modern home</div><div class="cover-foot">ARCHIVE STUDY · 1950s</div></div>
+    <div class="ad-cover"><div class="cover-masthead">VOGUE</div><div class="cover-kicker">Style & society</div><div class="cover-art">✦</div><div class="cover-title">A brighter tomorrow</div><div class="cover-foot">CULTURE IN PRINT</div></div>
+    <div class="ad-cover"><div class="cover-masthead" style="color:#a52f27">Coca-Cola</div><div class="cover-kicker">Refresh your day</div><div class="cover-art">◒</div><div class="cover-title">The taste of an era</div><div class="cover-foot">ILLUSTRATIVE COVER</div></div>
+  </div>
+</header>
+<main>
+  <section class="stats" aria-label="Collection overview">
+    <div class="stat"><strong id="stat-total">15</strong><span>Sample records</span></div>
+    <div class="stat"><strong id="stat-categories">5</strong><span>Theme categories</span></div>
+    <div class="stat"><strong id="stat-years">40</strong><span>Years represented</span></div>
+    <div class="stat"><strong id="stat-brands">12</strong><span>Distinct brands</span></div>
+  </section>
+  <section>
+    <div class="section-head"><div><h2>Explore the collection</h2><p>Search records or filter by theme. Select any record to inspect its descriptive metadata.</p></div><div class="tools"><input id="search" type="search" placeholder="Search brand, title, year, keyword…" aria-label="Search records"><select id="sort" aria-label="Sort records"><option value="year-asc">Year: oldest first</option><option value="year-desc">Year: newest first</option><option value="brand">Brand A–Z</option></select></div></div>
+    <div class="filter-row" id="filters" aria-label="Filter by category"></div>
+    <div class="content-grid">
+      <section class="panel">
+        <div class="panel-head"><h3>Relationship network</h3><small>Click a node to filter</small></div>
+        <div class="network-wrap"><svg id="network" viewBox="0 0 620 360" role="img" aria-label="Interactive network of advertisement categories and example brands"></svg></div>
+        <div class="legend" id="legend"></div>
+        <div class="network-note">This network is generated from the included sample records. Node size represents the number of sample records associated with a theme; lines show shared brands or keywords, not proven historical influence.</div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h3>Explore by decade</h3><small>Timeline</small></div>
+        <div class="timeline"><div class="timeline-years" id="timeline-years"></div><div class="timeline-result" id="timeline-result"></div></div>
+        <div class="panel-head"><h3>Research questions</h3><small>Start here</small></div>
+        <div style="padding:15px 20px 18px;font-size:13px;line-height:1.55"><p style="margin-top:0">How did advertising represent modern living? Which technologies were presented as progress? How did ideas of beauty, travel, and domestic life change over time?</p><button class="btn secondary" id="reset-all">Reset all filters</button></div>
+      </section>
+    </div>
+  </section>
+  <section style="margin-top:28px">
+    <div class="section-head"><div><h2>Advertisement records</h2><p id="results-count" aria-live="polite">Showing 15 sample records</p></div></div>
+    <div class="record-list" id="record-list"></div>
+  </section>
+  <section class="workflow" aria-label="Project workflow">
+    <div class="step"><b>01 · Source</b><h4>Collect</h4><p>Identify digitized issues, record source references, and preserve original scans.</p></div>
+    <div class="step"><b>02 · Inventory</b><h4>Describe</h4><p>Capture publication, issue date, page, brand, product, theme, and rights metadata.</p></div>
+    <div class="step"><b>03 · Structure</b><h4>Connect</h4><p>Use consistent vocabularies and link entities with transparent evidence.</p></div>
+    <div class="step"><b>04 · Analyze</b><h4>Interpret</h4><p>Explore trends and relationships while documenting uncertainty and limitations.</p></div>
+    <div class="step"><b>05 · Share</b><h4>Empower</h4><p>Publish accessible records and interpretive paths for students and the public.</p></div>
+  </section>
+</main>
+<footer><span>Archives + data + people</span><span>Prototype collection · Sample data only · Not a verified historical dataset</span></footer>
+</div>
+<div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal"><div class="modal-top"><div><div class="eyebrow">Advertisement record · Sample metadata</div><h2 id="modal-title">Record details</h2></div><button class="close" id="modal-close" aria-label="Close details">×</button></div><div class="modal-content" id="modal-content"></div></div></div>
+<script>
+const records = [
+ {id:'A001',year:1928,decade:'1920s',brand:'Chevrolet',title:'A road to modern mobility',publication:'Illustrated Weekly (sample)',page:'p. 18',category:'Transportation',product:'Automobile',keywords:['mobility','modernity','family'],description:'Illustrative record representing how car advertising could frame mobility as progress and independence.',color:'#e5d4ad',symbol:'🚘'},
+ {id:'A002',year:1932,decade:'1930s',brand:'General Electric',title:'A brighter home',publication:'Home & Life (sample)',page:'p. 42',category:'Home & Technology',product:'Household appliance',keywords:['home','electricity','convenience'],description:'Illustrative record about domestic technology and the promise of convenience.',color:'#e7d9c0',symbol:'✦'},
+ {id:'A003',year:1936,decade:'1930s',brand:'Coca-Cola',title:'Refreshment for every day',publication:'Life Magazine (sample)',page:'p. 11',category:'Food & Beverage',product:'Soft drink',keywords:['leisure','refreshment','consumption'],description:'Illustrative record exploring branding, leisure, and consumer identity.',color:'#e6c6b7',symbol:'◒'},
+ {id:'A004',year:1941,decade:'1940s',brand:'Ford',title:'Built for the journey',publication:'The American Magazine (sample)',page:'p. 27',category:'Transportation',product:'Automobile',keywords:['mobility','engineering','family'],description:'Illustrative record for studying engineering language and everyday transportation.',color:'#c9d9df',symbol:'🚗'},
+ {id:'A005',year:1944,decade:'1940s',brand:'U.S. War Information',title:'Every effort matters',publication:'Public Information Bulletin (sample)',page:'p. 6',category:'War & Public Life',product:'Public information campaign',keywords:['wartime','duty','public sentiment'],description:'Illustrative placeholder for wartime public messaging; not a reproduction of an actual poster.',color:'#d8c6b2',symbol:'★'},
+ {id:'A006',year:1948,decade:'1940s',brand:'Pan American World Airways',title:'See the world by air',publication:'Travel & Leisure (sample)',page:'p. 33',category:'Transportation',product:'Air travel',keywords:['travel','aviation','modernity'],description:'Illustrative record about air travel, aspiration, and shrinking distances.',color:'#c8d8dc',symbol:'✈'},
+ {id:'A007',year:1951,decade:'1950s',brand:'Revlon',title:'A new expression of beauty',publication:'Vogue (sample)',page:'p. 55',category:'Beauty & Personal Care',product:'Cosmetics',keywords:['beauty','identity','style'],description:'Illustrative record for exploring changing beauty standards and consumer culture.',color:'#e8c2b8',symbol:'✿'},
+ {id:'A008',year:1953,decade:'1950s',brand:'General Electric',title:'Tomorrow begins at home',publication:'Life Magazine (sample)',page:'p. 64',category:'Home & Technology',product:'Refrigerator',keywords:['home','technology','convenience'],description:'Illustrative record connecting domestic appliances with postwar ideas of progress.',color:'#d5d9c9',symbol:'▣'},
+ {id:'A009',year:1954,decade:'1950s',brand:'Coca-Cola',title:'Pause and refresh',publication:'Life Magazine (sample)',page:'p. 19',category:'Food & Beverage',product:'Soft drink',keywords:['leisure','refreshment','youth'],description:'Illustrative record about the visual language of refreshment and leisure.',color:'#e9c9b9',symbol:'◒'},
+ {id:'A010',year:1957,decade:'1950s',brand:'Pan Am',title:'A world within reach',publication:'Holiday (sample)',page:'p. 38',category:'Transportation',product:'Air travel',keywords:['travel','aviation','aspiration'],description:'Illustrative record on air travel as a symbol of global connection.',color:'#c8d9e3',symbol:'✈'},
+ {id:'A011',year:1962,decade:'1960s',brand:'Kodak',title:'Keep the moments',publication:'Look (sample)',page:'p. 24',category:'Media & Technology',product:'Camera film',keywords:['memory','technology','family'],description:'Illustrative record about consumer photography and the preservation of personal memory.',color:'#e7d7a7',symbol:'◎'},
+ {id:'A012',year:1965,decade:'1960s',brand:'IBM',title:'Information at work',publication:'Business Review (sample)',page:'p. 10',category:'Media & Technology',product:'Computing equipment',keywords:['computing','work','innovation'],description:'Illustrative record for examining the public image of computing and office automation.',color:'#c5d5e2',symbol:'▤'},
+ {id:'A013',year:1971,decade:'1970s',brand:'Sony',title:'Sound that travels with you',publication:'Popular Electronics (sample)',page:'p. 31',category:'Media & Technology',product:'Portable audio',keywords:['music','technology','youth'],description:'Illustrative record about portable media and personal listening.',color:'#cbd5dc',symbol:'♫'},
+ {id:'A014',year:1975,decade:'1970s',brand:'L’Oréal',title:'Because you are worth it',publication:'Fashion Journal (sample)',page:'p. 47',category:'Beauty & Personal Care',product:'Hair care',keywords:['beauty','identity','self-expression'],description:'Illustrative placeholder for studying beauty messaging and self-expression; wording is used as a thematic reference, not a verified scan transcription.',color:'#e6c2b7',symbol:'✿'},
+ {id:'A015',year:1980,decade:'1980s',brand:'Toyota',title:'A smarter way to move',publication:'Newsweek (sample)',page:'p. 22',category:'Transportation',product:'Automobile',keywords:['mobility','engineering','efficiency'],description:'Illustrative record about efficiency, engineering, and changing expectations of transportation.',color:'#d2d9ce',symbol:'🚘'}
+];
+const categories = {
+ 'Transportation':{color:'#568442',icon:'🚘'},
+ 'Beauty & Personal Care':{color:'#2768a6',icon:'♧'},
+ 'Food & Beverage':{color:'#d99a1d',icon:'◒'},
+ 'Home & Technology':{color:'#8251a5',icon:'⌂'},
+ 'Media & Technology':{color:'#397d9a',icon:'▤'},
+ 'War & Public Life':{color:'#df6a54',icon:'★'}
+};
+let activeCategory='All', activeDecade='All', searchTerm='';
+const $=s=>document.querySelector(s);
+function filteredRecords(){let out=records.filter(r=>(activeCategory==='All'||r.category===activeCategory)&&(activeDecade==='All'||r.decade===activeDecade)&&[r.brand,r.title,r.year,r.category,r.product,r.publication,r.keywords.join(' ')].join(' ').toLowerCase().includes(searchTerm.toLowerCase()));const sort=$('#sort').value;if(sort==='year-desc')out.sort((a,b)=>b.year-a.year);else if(sort==='brand')out.sort((a,b)=>a.brand.localeCompare(b.brand));else out.sort((a,b)=>a.year-b.year);return out;}
+function renderFilters(){const cats=['All',...Object.keys(categories)];$('#filters').innerHTML=cats.map(c=>`<button class="chip" data-category="${c}" aria-pressed="${activeCategory===c}">${c==='All'?'All themes':c}</button>`).join('');$('#filters').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{activeCategory=b.dataset.category;renderFilters();renderRecords();renderNetwork();}));}
+function renderRecords(){const data=filteredRecords();$('#results-count').textContent=`Showing ${data.length} of ${records.length} sample records`;$('#record-list').innerHTML=data.length?data.map(r=>`<article class="record-card"><div class="record-art" style="background:${r.color}"><span class="mini-brand">${r.brand}</span><span class="mini-object">${r.symbol}</span><span class="mini-year">${r.year} · ${r.category.toUpperCase()}</span></div><div class="record-body"><div class="record-type">${r.category}</div><h3>${r.title}</h3><p>${r.description}</p><div class="record-meta"><span>${r.publication}</span><span>${r.year}</span></div><div class="card-actions"><button class="btn" data-open="${r.id}">View record</button><button class="btn secondary" data-theme="${r.category}">Related</button></div></div></article>`).join(''):'<div class="empty">No records match those filters. Try another search or reset the filters.</div>';$('#record-list').querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openRecord(b.dataset.open)));$('#record-list').querySelectorAll('[data-theme]').forEach(b=>b.addEventListener('click',()=>{activeCategory=b.dataset.theme;renderFilters();renderRecords();renderNetwork();window.scrollTo({top:0,behavior:'smooth'});}));}
+function renderNetwork(){const svg=$('#network');const NS='http://www.w3.org/2000/svg';svg.innerHTML='';const data=filteredRecords();const cats=Object.keys(categories).filter(c=>data.some(r=>r.category===c));const cx=310,cy=174;const nodes=[{id:'Archive',x:cx,y:cy,r:34,color:'#173b5c',label:'Sample archive',kind:'center'}];cats.forEach((c,i)=>{const a=(Math.PI*2*i/cats.length)-Math.PI/2;const count=data.filter(r=>r.category===c).length;nodes.push({id:c,x:cx+Math.cos(a)*115,y:cy+Math.sin(a)*105,r:Math.max(15,Math.min(27,12+count*3)),color:categories[c].color,label:c.replace(' & ',' &\n'),kind:'category',count});});
+const brands=[...new Set(data.map(r=>r.brand))].slice(0,10);brands.forEach((brand,i)=>{const related=data.find(r=>r.brand===brand);const catNode=nodes.find(n=>n.id===related.category);const a=(i*2.399)+.5;const x=cx+Math.cos(a)* (70+(i%3)*15),y=cy+Math.sin(a)*(65+(i%4)*11);nodes.push({id:brand,x,y,r:5+(i%3),color:categories[related.category].color,label:brand,kind:'brand',category:related.category});});
+const edges=[];nodes.filter(n=>n.kind!=='center').forEach(n=>edges.push({a:nodes[0],b:n}));nodes.filter(n=>n.kind==='brand').forEach(n=>{const cat=nodes.find(x=>x.id===n.category);edges.push({a:cat,b:n});});edges.forEach(e=>{const el=document.createElementNS(NS,'line');el.setAttribute('x1',e.a.x);el.setAttribute('y1',e.a.y);el.setAttribute('x2',e.b.x);el.setAttribute('y2',e.b.y);el.setAttribute('class','net-edge');svg.appendChild(el)});
+nodes.forEach(n=>{const g=document.createElementNS(NS,'g');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',n.id+(n.count?`, ${n.count} records`:''));g.style.cursor='pointer';const c=document.createElementNS(NS,'circle');c.setAttribute('cx',n.x);c.setAttribute('cy',n.y);c.setAttribute('r',n.r);c.setAttribute('fill',n.color);c.setAttribute('class','net-node');g.appendChild(c);if(n.kind==='center'||n.kind==='category'){const t=document.createElementNS(NS,'text');t.setAttribute('x',n.x);t.setAttribute('y',n.y+(n.kind==='center'?4:4));t.setAttribute('text-anchor','middle');t.setAttribute('class','net-label');t.setAttribute('fill',n.kind==='center'?'#fff':'#fff');t.style.fill='#fff';t.style.fontSize=n.kind==='center'?'11px':'10px';const label=n.kind==='center'?'Archive':n.id.replace(' & ',' &\n');label.split('\n').forEach((line,j)=>{const sp=document.createElementNS(NS,'tspan');sp.setAttribute('x',n.x);sp.setAttribute('dy',j===0?0:12);sp.textContent=line;t.appendChild(sp)});g.appendChild(t)}else{const t=document.createElementNS(NS,'text');t.setAttribute('x',n.x+9);t.setAttribute('y',n.y+4);t.setAttribute('class','net-label');t.style.fontSize='9px';t.textContent=n.label;g.appendChild(t)}const activate=()=>{if(n.kind==='category'){activeCategory=activeCategory===n.id?'All':n.id;renderFilters();renderRecords();renderNetwork()}else if(n.kind==='brand'){searchTerm=n.id;$('#search').value=n.id;renderRecords();renderNetwork()}else{activeCategory='All';searchTerm='';$('#search').value='';renderFilters();renderRecords();renderNetwork()}};g.addEventListener('click',activate);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}});svg.appendChild(g)});
+$('#legend').innerHTML=cats.map(c=>`<span><i class="dot" style="background:${categories[c].color}"></i>${c}</span>`).join('');}
+function renderTimeline(){const years=['1920s','1930s','1940s','1950s','1960s','1970s','1980s'];$('#timeline-years').innerHTML=years.map(d=>`<span tabindex="0" role="button" data-decade="${d}" class="${activeDecade===d?'active':''}">${d}</span>`).join('');$('#timeline-years').querySelectorAll('span').forEach(el=>{const act=()=>{activeDecade=activeDecade===el.dataset.decade?'All':el.dataset.decade;renderTimeline();renderRecords();renderNetwork();const found=records.filter(r=>r.decade===activeDecade);$('#timeline-result').innerHTML=activeDecade==='All'?`<div class="timeline-icon">⌁</div><div><h4>Across the decades</h4><p>Select a decade to examine how themes, products, and visual language shift over time.</p></div>`:`<div class="timeline-icon">${found.length?found[0].symbol:'⌁'}</div><div><h4>${activeDecade}: ${found.length} sample record${found.length===1?'':'s'}</h4><p>${found.length?found.slice(0,3).map(r=>`${r.brand} — ${r.title}`).join('; '):'No records in this decade in the sample collection.'} Select again to clear the decade filter.</p></div>`};el.addEventListener('click',act);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}})});$('#timeline-result').innerHTML=`<div class="timeline-icon">⌁</div><div><h4>Across the decades</h4><p>Select a decade to examine how themes, products, and visual language shift over time.</p></div>`;}
+function openRecord(id){const r=records.find(x=>x.id===id);if(!r)return;$('#modal-title').textContent=r.title;$('#modal-content').innerHTML=`<div class="detail-grid"><div class="detail"><label>Record identifier</label><div>${r.id}</div></div><div class="detail"><label>Publication year</label><div>${r.year} (${r.decade})</div></div><div class="detail"><label>Brand / creator</label><div>${r.brand}</div></div><div class="detail"><label>Theme</label><div>${r.category}</div></div><div class="detail"><label>Product / subject</label><div>${r.product}</div></div><div class="detail"><label>Publication</label><div>${r.publication}</div></div><div class="detail"><label>Page reference</label><div>${r.page}</div></div><div class="detail"><label>Keywords</label><div>${r.keywords.join(', ')}</div></div></div><p style="font-size:14px;line-height:1.6;margin:18px 0 0">${r.description}</p><div class="notice"><strong>Research integrity note:</strong> This is a demonstration record created for the prototype. Publication titles, page references, and descriptions are sample metadata, not verified citations to original issues. Replace them with evidence-based cataloguing and link each record to a source scan before public research use.</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn" id="related-from-modal">Explore this theme</button><button class="btn secondary" id="copy-citation">Copy sample record citation</button></div>`;$('#modal-backdrop').classList.add('open');$('#related-from-modal').addEventListener('click',()=>{activeCategory=r.category;activeDecade='All';$('#modal-backdrop').classList.remove('open');renderFilters();renderTimeline();renderRecords();renderNetwork();document.querySelector('#record-list').scrollIntoView({behavior:'smooth',block:'start'})});$('#copy-citation').addEventListener('click',()=>{const txt=`${r.brand}. (${r.year}). ${r.title}. ${r.publication}, ${r.page}. [SAMPLE RECORD ${r.id}; verify before citation.]`;const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');$('#copy-citation').textContent='Copied sample citation'}catch(e){$('#copy-citation').textContent='Select and copy manually'}ta.remove()});}
+$('#search').addEventListener('input',e=>{searchTerm=e.target.value;renderRecords();renderNetwork()});$('#sort').addEventListener('change',renderRecords);$('#reset-all').addEventListener('click',()=>{activeCategory='All';activeDecade='All';searchTerm='';$('#search').value='';renderFilters();renderTimeline();renderRecords();renderNetwork()});$('#modal-close').addEventListener('click',()=>$('#modal-backdrop').classList.remove('open'));$('#modal-backdrop').addEventListener('click',e=>{if(e.target.id==='modal-backdrop')$('#modal-backdrop').classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal-backdrop').classList.remove('open')});
+$('#stat-total').textContent=records.length;$('#stat-categories').textContent=Object.keys(categories).length;$('#stat-years').textContent=`${Math.max(...records.map(r=>r.year))-Math.min(...records.map(r=>r.year))}`;$('#stat-brands').textContent=new Set(records.map(r=>r.brand)).size;
+renderFilters();renderTimeline();renderRecords();renderNetwork();
+</script>
+</body>
+</html>

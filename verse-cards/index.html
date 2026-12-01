@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verse Cards Studio</title>
+<style>
+/* VOICE: calm, reverent night sky - gold and teal light on deep indigo.
+   IDEA: an illuminated study notebook: the verse at the top, its key words collected into labelled columns.
+   PICTURE: the live 9:16 render, beside a word strip and a timeline of word boxes.
+   COLOUR and TYPE: indigo #14112f, panels #1d1a44, gold #F2C14E, teal #2EC4A6; Amiri Quran for Arabic, Nunito for UI.
+   LAYOUT: preview left (sticky), editor right; stacks on phones. */
+@font-face { font-family: AmiriQ; src: url(amiri-quran.woff2) format('woff2'); }
+@font-face { font-family: NunitoS; font-weight: 400; src: url(nunito-400.woff2) format('woff2'); }
+@font-face { font-family: NunitoS; font-weight: 600 700; src: url(nunito-600.woff2) format('woff2'); }
+@font-face { font-family: NunitoS; font-weight: 800; src: url(nunito-800.woff2) format('woff2'); }
+:root { color-scheme: dark; --bg: #100e27; --panel: #1b1840; --line: #312d63; --ink: #eceaf7; --mute: #a7a3c9; --gold: #F2C14E; --teal: #2EC4A6; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: radial-gradient(1200px 600px at 20% -10%, #2a1a63 0%, transparent 60%), var(--bg); color: var(--ink); font: 15px/1.5 NunitoS, system-ui, sans-serif; overflow-x: clip; }
+header { padding: 18px max(3vw, 16px) 4px; display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+h1 { margin: 0; font: 800 clamp(26px, 3.4vw, 38px)/1.05 NunitoS, sans-serif; }
+h1 span { color: var(--gold); }
+header p { margin: 0; color: var(--mute); }
+main { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 560px); gap: 22px; padding: 10px max(3vw, 16px) 34px; justify-content: center; align-items: start; }
+.stage { position: sticky; top: 10px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+#view { height: min(80vh, 900px); aspect-ratio: 9/16; width: auto; max-width: 100%; border-radius: 16px; display: block; box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 0 1px #2d2960; background: #120c33; }
+.transport { display: flex; gap: 10px; align-items: center; width: 100%; max-width: calc(min(80vh, 900px) * 9 / 16); }
+.transport input { flex: 1; }
+#time { font-variant-numeric: tabular-nums; color: var(--mute); font-size: 13px; white-space: nowrap; }
+.panel { display: grid; gap: 14px; }
+section.card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+section.card h2 { margin: 0 0 12px; font: 800 14px/1.2 NunitoS, sans-serif; color: var(--mute); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+.row3 { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 10px; align-items: end; }
+label { display: grid; gap: 4px; font-size: 13px; color: var(--mute); }
+label.inline { display: flex; gap: 8px; align-items: center; color: var(--ink); font-size: 14px; }
+input, select, button { font: inherit; font-size: 16px; color: var(--ink); }
+input:not([type]), input[type=number], input[type=text], select { background: #120f2e; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; min-height: 44px; width: 100%; }
+input[type=range] { accent-color: var(--gold); width: 100%; min-height: 30px; }
+input[type=color] { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 10px; background: #120f2e; padding: 4px; }
+.arin { font-family: AmiriQ, serif; font-size: 20px; }
+button { min-height: 44px; padding: 0 14px; border-radius: 11px; border: 1px solid var(--line); background: #262257; cursor: pointer; font-weight: 700; }
+button:hover { background: #302b6a; }
+button.primary { background: var(--gold); color: #2a1d02; border-color: transparent; }
+button.primary:hover { background: #f6cf72; }
+button.claude { background: #2c2a6e; border-color: #4b47a8; }
+button.live { background: #ff5a6e; color: #fff; }
+button:disabled { opacity: .5; cursor: progress; }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.filebtn { position: relative; overflow: hidden; display: inline-flex; }
+.filebtn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+#status { font-size: 13px; color: var(--mute); min-height: 20px; margin-top: 10px; }
+progress { width: 100%; height: 6px; accent-color: var(--gold); }
+.hint { font-size: 13px; color: var(--mute); margin: 8px 0 0; }
+.hint a { color: var(--teal); overflow-wrap: anywhere; margin-right: 10px; display: inline-block; }
+.exprow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+#words { display: flex; flex-wrap: wrap; gap: 6px; direction: rtl; max-height: 260px; overflow-y: auto; padding: 2px; }
+.chip { direction: rtl; display: grid; justify-items: center; gap: 0; padding: 4px 9px; min-height: 52px; border-radius: 10px; background: #15123a; border: 1px solid var(--line); font-weight: 400; position: relative; }
+.chip .ar { font-family: AmiriQ, serif; font-size: 21px; line-height: 1.5; }
+.chip .gl { font-size: 11px; color: var(--mute); direction: ltr; max-width: 120px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chip.card { border-color: var(--cc); box-shadow: inset 0 -3px 0 var(--cc); }
+.chip.sel { background: #2e2a6f; outline: 2px solid var(--gold); }
+.chip.brk::after { content: ""; position: absolute; left: -5px; top: 8px; bottom: 8px; width: 3px; border-radius: 2px; background: var(--gold); }
+#selBox { margin-top: 12px; display: grid; gap: 10px; }
+.selhead { display: flex; gap: 14px; align-items: center; }
+.ar.big { font-family: AmiriQ, serif; font-size: 34px; direction: rtl; }
+.selhead small { color: var(--mute); }
+.span { display: flex; gap: 6px; flex-wrap: wrap; }
+.span button { min-height: 36px; font-size: 14px; }
+.icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 6px; }
+.ic { padding: 4px; min-height: 48px; background: #f7f1e3; border-radius: 10px; border: 2px solid transparent; }
+.ic:hover { background: #fff; }
+.ic.on { border-color: var(--gold); }
+.ic img { width: 100%; height: 36px; object-fit: contain; display: block; }
+.catrow { display: grid; grid-template-columns: 44px 1fr 1fr 44px; gap: 8px; margin-bottom: 8px; }
+.tlwrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--line); background: #101225; }
+#tl { display: block; height: 132px; touch-action: none; }
+#tapNext { font-family: AmiriQ, serif; font-size: 20px; color: var(--gold); }
+#result { width: 100%; max-height: 380px; border-radius: 10px; margin-top: 10px; background: #000; }
+details summary { cursor: pointer; color: var(--mute); }
+@media (max-width: 980px) { main { grid-template-columns: minmax(0, 1fr); } .stage { position: static; } #view { height: auto; width: min(100%, 440px); } .transport { max-width: 440px; } }
+@media (max-width: 520px) { .row, .row3 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Verse Cards <span>Studio</span></h1>
+  <p>Pick a verse, add a recitation, and turn its key words into illustrated cards.</p>
+</header>
+<main>
+  <div class="stage">
+    <canvas id="view" width="540" height="960" aria-label="Video preview"></canvas>
+    <div class="transport"><button id="play">Play</button><input id="scrub" type="range" min="0" max="10" step="0.01" value="0" aria-label="Position"><span id="time">0:00</span></div>
+  </div>
+  <div class="panel">
+    <section class="card">
+      <h2>1 · Verse</h2>
+      <div class="row3">
+        <label>Surah<select id="surah"></select></label>
+        <label>From verse<input id="from" type="number" min="1" value="177"></label>
+        <label>To verse<input id="to" type="number" min="1" value="177"></label>
+        <button id="load" class="primary">Load</button>
+      </div>
+      <p class="hint"><span id="verseRef"></span> · <span id="ayahs"></span>. Text is the Uthmani script with Sahih International and word-by-word English.</p>
+      <div id="status" role="status">Loading…</div>
+      <progress id="bar" max="100" hidden></progress>
+    </section>
+
+    <section class="card">
+      <h2>2 · Recitation &amp; word timing</h2>
+      <div class="exprow">
+        <span class="filebtn"><button class="primary" tabindex="-1">Add recitation audio</button><input id="audioFile" type="file" accept="audio/*" multiple aria-label="Recitation audio (one file, or one file per verse)"></span>
+        <span class="hint" style="margin:0">Loaded: <b id="audioName">none</b></span>
+      </div>
+      <p class="hint">One file per verse works best: for a range like 177–180, save all four files and select them together. Need files? Open each verse from a reciter and save it:
+        <select id="reciter" aria-label="Reciter" style="min-height:36px;padding:4px 8px;width:auto;font-size:14px">
+          <option value="Alafasy_128kbps">Mishary Alafasy</option><option value="Husary_128kbps">Mahmoud Al-Husary</option><option value="Abdul_Basit_Murattal_192kbps">Abdul Basit (murattal)</option><option value="Minshawy_Murattal_128kbps">Al-Minshawi (murattal)</option><option value="Abdurrahmaan_As-Sudais_192kbps">Abdurrahman As-Sudais</option><option value="Hudhaify_128kbps">Ali Al-Hudhaify</option>
+        </select><br><span id="recLinks"></span></p>
+      <div class="exprow">
+        <button id="align">Auto-align words</button>
+        <button id="tap">Tap to sync</button>
+        <button id="tapBtn" title="Or press Space">Tap</button>
+        <span id="tapNext"></span>
+      </div>
+      <label style="margin-top:10px">Reading pace without audio<input id="pace" type="range" min="0.5" max="1.8" step="0.05" value="1"></label>
+      <div class="tlwrap" style="margin-top:10px"><canvas id="tl" height="132" aria-label="Word timeline: drag box edges to adjust timing"></canvas></div>
+      <label>Timeline zoom<input id="zoom" type="range" min="20" max="400" step="10" value="90"></label>
+      <p class="hint">Each box is one word. Drag an edge to move where it starts or ends; click a box to select the word. Gold marks are phrase breaks.</p>
+    </section>
+
+    <section class="card">
+      <h2>3 · Words, phrases and cards</h2>
+      <div class="exprow" style="margin-top:0"><button id="suggest" class="claude" hidden>Suggest cards &amp; groups with Claude</button><button id="resetBreaks">Reset phrase breaks</button><button id="clearCards">Remove all cards</button></div>
+      <div id="words" style="margin-top:12px"></div>
+      <div id="selBox"></div>
+    </section>
+
+    <section class="card">
+      <h2>4 · Groups</h2>
+      <div id="cats"></div>
+      <button id="addCat">Add group</button>
+      <p class="hint">Up to four columns. They fill from right to left, like the verse.</p>
+    </section>
+
+    <section class="card">
+      <h2>5 · Look</h2>
+      <div class="row">
+        <label>Counter says “N of M …”<input id="counter" type="text" value="key words"></label>
+        <label>English line<select id="english"><option value="gloss">Word by word (highlights with each word)</option><option value="translation">Sahih International translation</option><option value="none">None</option></select></label>
+        <label>Logo text (top left)<input id="logoText" type="text" dir="auto" placeholder="Your channel name"></label>
+        <label>Logo image<span class="filebtn"><button tabindex="-1">Choose image</button><input id="logoFile" type="file" accept="image/*" aria-label="Logo image"></span></label>
+        <label>Hold at the end (s)<input id="hold" type="number" min="0" max="10" step="0.5" value="2.5"></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>6 · Export</h2>
+      <div class="row">
+        <label>Size<select id="size"><option value="1080x1920">1080 × 1920 (Reels, Shorts, TikTok)</option><option value="720x1280">720 × 1280</option></select></label>
+        <label>Frame rate<select id="fps"><option>30</option><option>60</option></select></label>
+      </div>
+      <div class="exprow"><button id="exp" class="primary">Render MP4</button><button id="save" hidden>Save MP4</button></div>
+      <video id="result" controls playsinline hidden></video>
+    </section>
+  </div>
+</main>
+<script src="mux.js"></script>
+<script src="icons.js"></script>
+<script src="render.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

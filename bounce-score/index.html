@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bounce Score Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet night studio console - the score is the light source, everything else recedes.
+   IDEA: a mixing desk beside a lit score; the video preview is the hero.
+   PICTURE: the live 9:16 render, large, left; controls in channel-strip groups on the right.
+   COLOUR and TYPE: graphite #0f1013, panels #17191d, warm orange #ff7440 (left hand) and cool #cfe2ff (right hand); Instrument Serif title, Instrument Sans UI.
+   LAYOUT: two columns above 900px; stacks as title, preview, controls on phones. */
+@font-face { font-family: NotoMusic; src: url(notomusic.woff2) format('woff2'); }
+:root { color-scheme: dark; --bg: #0f1013; --panel: #17191d; --line: #2a2d33; --ink: #e9eaee; --mute: #9a9ea8; --lh: #ff7440; --rh: #cfe2ff; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 "Instrument Sans", system-ui, sans-serif; overflow-x: clip; }
+header { padding: 18px max(3vw, 16px) 6px; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+h1 { font: 400 clamp(30px, 4vw, 42px)/1.05 "Instrument Serif", Georgia, serif; margin: 0; letter-spacing: 0.2px; }
+h1 em { font-style: italic; background: linear-gradient(90deg, var(--lh), var(--rh)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+header p { margin: 0; color: var(--mute); }
+main { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 420px); gap: 22px; padding: 10px max(3vw, 16px) 32px; align-items: start; justify-content: center; }
+.stage { display: flex; flex-direction: column; gap: 10px; align-items: center; position: sticky; top: 10px; }
+#view { height: min(78vh, 900px); aspect-ratio: 9 / 16; width: auto; max-width: 100%; border-radius: 14px; background: #000; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px #24262b; display: block; }
+.transport { display: flex; gap: 10px; align-items: center; width: 100%; max-width: calc(min(78vh, 900px) * 9 / 16); }
+.transport input[type=range] { flex: 1; }
+#time { font-variant-numeric: tabular-nums; color: var(--mute); white-space: nowrap; font-size: 13px; }
+.panel { display: grid; gap: 14px; }
+section.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+section.card h2 { font: 600 13px/1.2 "Instrument Sans", sans-serif; color: var(--mute); margin: 0 0 12px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+label { display: grid; gap: 4px; font-size: 13px; color: var(--mute); }
+label.inline { display: flex; align-items: center; gap: 8px; color: var(--ink); }
+input, select, button { font: inherit; font-size: 16px; color: var(--ink); }
+input[type=number], select { background: #0f1013; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; min-height: 44px; width: 100%; }
+input[type=color] { width: 100%; height: 44px; border: 1px solid var(--line); border-radius: 9px; background: #0f1013; padding: 4px; }
+input[type=range] { accent-color: var(--lh); min-height: 30px; width: 100%; }
+button { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); background: #22252b; cursor: pointer; font-weight: 600; }
+button:hover { background: #2a2e35; }
+button.primary { background: var(--lh); color: #1b0d06; border-color: transparent; }
+button.primary:hover { background: #ff8a5d; }
+button:disabled { opacity: .5; cursor: progress; }
+:focus-visible { outline: 2px solid var(--rh); outline-offset: 2px; }
+#drop { border: 1.5px dashed #3a3e46; border-radius: 12px; padding: 16px; text-align: center; display: grid; gap: 10px; transition: border-color .2s, background .2s; }
+#drop.over { border-color: var(--lh); background: rgba(255,116,64,.06); }
+#drop .btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.filebtn { position: relative; overflow: hidden; display: inline-flex; align-items: center; }
+.filebtn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+#srcName { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+#status { font-size: 13px; color: var(--mute); min-height: 20px; margin-top: 10px; }
+progress { width: 100%; height: 6px; accent-color: var(--lh); margin-top: 6px; }
+#stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 8px; margin-top: 12px; }
+#stats div { background: #101114; border-radius: 9px; padding: 7px 9px; display: grid; }
+#stats span { font-size: 12px; color: var(--mute); }
+#stats b { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hint { font-size: 13px; color: var(--mute); margin: 8px 0 0; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+#result { width: 100%; border-radius: 10px; margin-top: 10px; max-height: 360px; background: #000; }
+.exprow { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+details summary { cursor: pointer; color: var(--mute); font-size: 13px; }
+@media (max-width: 900px) { main { grid-template-columns: minmax(0, 1fr); } .stage { position: static; } #view { height: auto; width: min(100%, 460px); } .transport { max-width: 460px; } }
+@media (prefers-reduced-motion: reduce) { #drop { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Bounce Score <em>Studio</em></h1>
+  <p>Give it a song or a MIDI file. It writes out the notes and renders the bouncing-ball score video.</p>
+</header>
+<main>
+  <div class="stage">
+    <canvas id="view" width="540" height="960" aria-label="Video preview"></canvas>
+    <div class="transport">
+      <button id="play" aria-pressed="false">Play</button>
+      <input id="scrub" type="range" min="0" max="30" step="0.01" value="0" aria-label="Position">
+      <span id="time">0:00 / 0:00</span>
+    </div>
+  </div>
+  <div class="panel">
+    <section class="card">
+      <h2>Source</h2>
+      <div id="drop">
+        <div>Now showing: <span id="srcName">Demo</span></div>
+        <div class="btns">
+          <span class="filebtn"><button class="primary" tabindex="-1">Open song or MIDI</button><input id="fileSong" type="file" accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg,.mid,.midi" aria-label="Open song or MIDI file"></span>
+          <button id="demo">Demo</button>
+        </div>
+        <div class="hint">Or drop a file here. Piano recordings transcribe best; a MIDI file gives exact notes.</div>
+      </div>
+      <div id="status" role="status">Starting…</div>
+      <progress id="bar" max="100" value="0" hidden></progress>
+      <div id="stats"></div>
+    </section>
+
+    <section class="card">
+      <h2>How the notes are written</h2>
+      <div class="row">
+        <label>Tempo (BPM)<input id="bpm" type="number" min="30" max="260" step="0.1" value="66"></label>
+        <label>First beat at (s)<input id="off" type="number" step="0.01" value="0"></label>
+        <label class="inline" style="grid-column:1/-1"><input id="bpmAuto" type="checkbox" checked> Detect tempo automatically (audio only)</label>
+        <label>Time signature<select id="ts"><option>4/4</option><option>3/4</option><option>2/4</option><option>6/8</option><option>2/2</option><option>12/8</option></select></label>
+        <label>Key<select id="key"><option value="auto">Detect</option></select></label>
+        <label>Hands<select id="split"><option value="auto">Split by register</option></select></label>
+        <label>Sync (ms)<input id="sync" type="number" step="10" value="0"></label>
+        <label style="grid-column:1/-1">Note sensitivity (audio)<input id="sens" type="range" min="0" max="1" step="0.05" value="0.5" disabled></label>
+      </div>
+      <p class="hint">Balls land on the real sound of each note. Tempo and time signature only change how the notes are written on the staff.</p>
+    </section>
+
+    <section class="card">
+      <h2>Look</h2>
+      <div class="row">
+        <label><span><i class="dot" style="background:var(--rh)"></i>Right hand</span><input id="rh" type="color" value="#cfe2ff"></label>
+        <label><span><i class="dot" style="background:var(--lh)"></i>Left hand</span><input id="lh" type="color" value="#ff7440"></label>
+        <label>Bounce height<input id="arc" type="range" min="0.3" max="2" step="0.05" value="1"></label>
+        <label>Note spacing<input id="beatW" type="range" min="3.5" max="11" step="0.5" value="6.5"></label>
+        <label>Camera turn<input id="yaw" type="range" min="0" max="55" step="1" value="28"></label>
+        <label>Camera tilt<input id="elev" type="range" min="18" max="75" step="1" value="32"></label>
+        <label>Camera distance<input id="dist" type="range" min="20" max="90" step="1" value="54"></label>
+        <label>Glow<input id="bloom" type="range" min="0" max="2.5" step="0.05" value="0.9"></label>
+        <label>Light pools<input id="light" type="range" min="0" max="3" step="0.05" value="1"></label>
+        <label class="inline"><input id="kbd" type="checkbox" checked> Keyboard strip</label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Export</h2>
+      <div class="row">
+        <label>Size<select id="size"><option value="1080x1920">1080 × 1920 (Reels, Shorts, TikTok)</option><option value="720x1280">720 × 1280</option><option value="1080x1080">1080 × 1080</option><option value="1920x1080">1920 × 1080 (YouTube)</option></select></label>
+        <label>Frame rate<select id="fps"><option>30</option><option>60</option><option>24</option></select></label>
+        <label>Range<select id="range"><option value="full">Whole song</option><option value="30">First 30 s</option><option value="custom">Custom…</option></select></label>
+        <div id="custom" class="row" hidden style="grid-column:1/-1"><label>From (s)<input id="r0" type="number" value="0" step="0.5"></label><label>To (s)<input id="r1" type="number" value="30" step="0.5"></label></div>
+      </div>
+      <div class="exprow"><button id="exp" class="primary">Render MP4</button><button id="save" hidden>Save MP4</button></div>
+      <video id="result" controls playsinline hidden></video>
+      <details style="margin-top:10px"><summary>Replace the soundtrack</summary>
+        <p class="hint">Keep the written notes (for example from a MIDI file) but play your own recording under them.</p>
+        <span class="filebtn"><button tabindex="-1">Choose audio</button><input id="fileTrack" type="file" accept="audio/*" aria-label="Choose soundtrack"></span>
+      </details>
+    </section>
+  </div>
+</main>
+<script src="vendor.js"></script>
+<script src="bpmodel.js"></script>
+<script src="music.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
