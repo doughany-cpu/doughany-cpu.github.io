@@ -4015,17 +4015,26 @@ async function encodeAAC(muxer,buffer,totalSeconds){
   }catch(e){try{await output.cancel();}catch(_){}throw e;}
  }
 }
+// v20.1: prefer Chrome's software H.264 encoder; some Windows hardware encoders reject canvas frames ("Unexpected frame format").
+async function pickVideoConfig(width,height,bitrate){
+ const base={codec:'avc1.420028',width,height,framerate:FPS,bitrate,latencyMode:'realtime',avc:{format:'avc'}};
+ for(const hw of ['prefer-software','no-preference']){
+  const c={...base,hardwareAcceleration:hw};
+  try{const r=await VideoEncoder.isConfigSupported(c);if(r&&r.supported)return c;}catch(_){}
+ }
+ return base;
+}
 async function webCodecsMP4(width,height,hasAudio){
  const {Muxer,ArrayBufferTarget}=window.MP4Tools;
  const total=duration(),totalFrames=Math.ceil(total*FPS);
  const target=new ArrayBufferTarget();
  const muxer=new Muxer({target,video:{codec:'avc',width,height,frameRate:FPS},...(hasAudio?{audio:{codec:'aac',sampleRate:48000,numberOfChannels:2}}:{}),fastStart:'in-memory'});
  const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
- const ctx=canvas.getContext('2d',{alpha:false});
+ const ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:true});
  let error=null;
  const bitrate=Math.round(width*height*FPS*.15);
  const encoder=new VideoEncoder({output:(chunk,meta)=>muxer.addVideoChunk(chunk,meta),error:e=>{error=e;}});
- encoder.configure({codec:'avc1.420028',width,height,framerate:FPS,bitrate,latencyMode:'realtime',avc:{format:'avc'}});
+ encoder.configure(await pickVideoConfig(width,height,bitrate));
  try{
   for(let frame=0;frame<totalFrames;frame++){
    if(cancelRequested)throw Error('Export cancelled');
@@ -4034,7 +4043,7 @@ async function webCodecsMP4(width,height,hasAudio){
    const current=await prepareClip(idx,local,true);
    const prev=idx>0&&local<FADE?await prepareClip(idx-1,clipDuration(images[idx-1])-.05,true):null;
    drawFrame(ctx,t,width,height,current,prev);
-   const vf=new VideoFrame(canvas,{timestamp:Math.round(frame*1e6/FPS),duration:Math.round(1e6/FPS)});
+   const vf=new VideoFrame(ctx.getImageData(0,0,width,height).data,{format:'RGBX',codedWidth:width,codedHeight:height,timestamp:Math.round(frame*1e6/FPS),duration:Math.round(1e6/FPS)});
    encoder.encode(vf,{keyFrame:frame%(FPS*2)===0});vf.close();
    if(encoder.encodeQueueSize>8)await encoder.flush();
    if(frame%12===0){progress(.8*frame/totalFrames);status('Rendering media · item '+(idx+1)+' / '+images.length+' · '+Math.round(frame/totalFrames*100)+'%');await sleep(0);}
