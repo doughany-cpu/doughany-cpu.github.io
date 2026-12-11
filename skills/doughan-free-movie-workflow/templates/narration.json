@@ -1,0 +1,244 @@
+{
+ "voice": "bm_george",
+ "speed": 0.86,
+ "lang": "en-gb",
+ "_help": "Each key is one narration line, placed on the film in timeline.VO. Each line is a list of [sentence, pause_after_seconds]. Voices: bm_george, bm_fable, bm_lewis, am_michael, am_onyx, af_heart, bf_emma ... (run narration.py --voices to hear them).",
+ "lines": {
+  "B": [
+   [
+    "There is a sea no map remembers.",
+    0.6
+   ],
+   [
+    "It does not storm.",
+    0.4
+   ],
+   [
+    "It only waits.",
+    1.2
+   ],
+   [
+    "He rowed until the shore behind him was only a rumor.",
+    0.7
+   ],
+   [
+    "In his coat, a letter.",
+    0.5
+   ],
+   [
+    "Sealed.",
+    0.45
+   ],
+   [
+    "Never sent.",
+    0
+   ]
+  ],
+  "C": [
+   [
+    "The island rose from the fog like an old promise.",
+    0.7
+   ],
+   [
+    "Its door stood open, as if someone had left it that way.",
+    0.5
+   ],
+   [
+    "For him.",
+    0
+   ]
+  ],
+  "D": [
+   [
+    "The stairs turned, and turned.",
+    0.6
+   ],
+   [
+    "He climbed with the lantern held out before him, the way you carry a name you are afraid to say aloud.",
+    0
+   ]
+  ],
+  "E": [
+   [
+    "At the top, the whole world lay open.",
+    0.7
+   ],
+   [
+    "Every place he had meant to go.",
+    0.5
+   ],
+   [
+    "Every place he hadn't.",
+    0
+   ]
+  ],
+  "F1": [
+   [
+    "Above the great lamp, in letters older than the tower:",
+    0.8
+   ],
+   [
+    "Light it only when you tell the truth.",
+    0
+   ]
+  ],
+  "F2": [
+   [
+    "He held the letter for a long time.",
+    0.7
+   ],
+   [
+    "Then he said it. Out loud. To no one, to everyone.",
+    0
+   ]
+  ],
+  "F3": [
+   [
+    "And the lamp caught.",
+    0
+   ]
+  ],
+  "G": [
+   [
+    "Night came, and the sky answered.",
+    0
+   ]
+  ],
+  "I": [
+   [
+    "One star.",
+    0.4
+   ],
+   [
+    "Just one.",
+    0.5
+   ],
+   [
+    "Let go.",
+    0
+   ]
+  ],
+  "J": [
+   [
+    "Where it landed, something began.",
+    0.6
+   ],
+   [
+    "A seed of light.",
+    0.4
+   ],
+   [
+    "A sapling.",
+    0.6
+   ],
+   [
+    "A tree, growing as if it had only been waiting for permission.",
+    0
+   ]
+  ],
+  "K": [
+   [
+    "By morning, the light had found it.",
+    0
+   ]
+  ],
+  "L": [
+   [
+    "So he went down.",
+    0.6
+   ],
+   [
+    "And he rowed.",
+    0.5
+   ],
+   [
+    "Not away, this time.",
+    0.4
+   ],
+   [
+    "Toward.",
+    0
+   ]
+  ],
+  "M": [
+   [
+    "Golden leaves fell like slow, warm rain.",
+    0.7
+   ],
+   [
+    "For the first time in years, he was not waiting for anything.",
+    0
+   ]
+  ],
+  "N": [
+   [
+    "He knelt, and gave the letter to the roots.",
+    0.8
+   ],
+   [
+    "Some words are not meant to be read.",
+    0.5
+   ],
+   [
+    "Only returned.",
+    0
+   ]
+  ],
+  "O": [
+   [
+    "And the tree took it,",
+    0.5
+   ],
+   [
+    "and blazed.",
+    0
+   ]
+  ],
+  "P": [
+   [
+    "He sat with his back against it, and closed his eyes.",
+    0.7
+   ],
+   [
+    "The lantern burned beside him, steady as a heartbeat.",
+    0
+   ]
+  ],
+  "Q": [
+   [
+    "Far down the path of light, someone had been waiting all along.",
+    0
+   ]
+  ],
+  "R": [
+   [
+    "When the fog lifted, there was only the tree.",
+    0.5
+   ],
+   [
+    "The lantern.",
+    0.5
+   ],
+   [
+    "And a cloak, resting on the roots.",
+    0
+   ]
+  ],
+  "S1": [
+   [
+    "Years later, a small boat came out of the fog.",
+    0
+   ]
+  ],
+  "S2": [
+   [
+    "The undiscovered isles are not far away.",
+    0.7
+   ],
+   [
+    "They are what we leave burning, for whoever comes next.",
+    0
+   ]
+  ]
+ }
+}
